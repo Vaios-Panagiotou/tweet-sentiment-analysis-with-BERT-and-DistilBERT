@@ -1,3 +1,5 @@
+# Install a PyTorch build that matches your CPU/CUDA setup if needed:
+# https://pytorch.org/get-started/locally/
 torch>=2.0
 transformers>=4.40
 datasets
@@ -12,3 +14,5 @@ contractions
 emoji
 textblob
 wordcloud
+nltk
+jupyterlab

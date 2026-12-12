@@ -4,15 +4,13 @@
 
 # Python cache
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 *.pkl
 *.pickle
 
-# Environment files
+# Local environments and secrets
 .env
-.venv
+.venv/
 venv/
 env/
 ENV/
@@ -21,7 +19,13 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Output files
+# Local datasets and generated artifacts
+/data/raw/*.csv
+/artifacts/*
 submission.csv
 *.png
-notebook_images/
+*.jpg
+*.jpeg
+*.pt
+*.pth
+*.safetensors
