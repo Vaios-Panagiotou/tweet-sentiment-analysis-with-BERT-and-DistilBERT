@@ -40,15 +40,15 @@ The DistilBERT workflow normalizes links, mentions, hashtags, HTML entities, con
 
 ## Dataset format
 
-Place these files in `data/raw/` before running a notebook:
+Each notebook reads from its own data folder. Place the BERT CSVs in `data/bert/` and the DistilBERT CSVs in `data/distilbert/`:
 
 | File | Required columns | Used for |
 | --- | --- | --- |
-| `train_dataset.csv` | `Text`, `Label` | Model training |
-| `val_dataset.csv` | `Text`, `Label` | Model selection and evaluation |
-| `test_dataset.csv` | `ID`, `Text` | Prediction generation |
+| `train.csv` | `Text`, `Label` | Model training |
+| `validation.csv` | `Text`, `Label` | Model selection and evaluation |
+| `test.csv` | `ID`, `Text` | Prediction generation |
 
-The test file’s `ID` values are preserved in the submission. See [`data/raw/README.md`](data/raw/README.md) for the same schema and the `SENTIMENT_DATA_DIR` option for using another data directory.
+Use the same filenames and columns in each model folder. Test `ID` values are preserved in the submission. See [`data/README.md`](data/README.md) for the folder map and model-specific environment variables.
 
 ## Run a notebook
 
@@ -74,14 +74,19 @@ To use DistilBERT, open `notebooks/distilbert.ipynb` instead. Run the notebook c
 <details>
 <summary>Using a different dataset directory</summary>
 
-Set `SENTIMENT_DATA_DIR` before starting Jupyter. For example, on macOS or Linux:
+Set the environment variable for the notebook you want to run. The directory must contain `train.csv`, `validation.csv`, and `test.csv`.
 
 ```bash
-export SENTIMENT_DATA_DIR=/path/to/csv-files
+# BERT
+export SENTIMENT_BERT_DATA_DIR=/path/to/bert-data
 jupyter lab notebooks/bert.ipynb
+
+# DistilBERT (in a separate terminal, or after changing the variable)
+export SENTIMENT_DISTILBERT_DATA_DIR=/path/to/distilbert-data
+jupyter lab notebooks/distilbert.ipynb
 ```
 
-The directory should contain all three CSV files listed above. The notebooks also check the repository root and their original Kaggle input locations.
+Each notebook also supports its original Kaggle input directory as a fallback.
 
 </details>
 
@@ -104,8 +109,16 @@ The analysis includes:
 ├── notebooks/
 │   ├── bert.ipynb
 │   └── distilbert.ipynb
-├── data/raw/
-│   └── README.md
+├── data/
+│   ├── README.md
+│   ├── bert/
+│   │   ├── train.csv
+│   │   ├── validation.csv
+│   │   └── test.csv
+│   └── distilbert/
+│       ├── train.csv
+│       ├── validation.csv
+│       └── test.csv
 ├── artifacts/             # Created when a notebook saves outputs
 ├── requirements.txt
 └── LICENSE

@@ -20,7 +20,8 @@ ENV/
 Thumbs.db
 
 # Local datasets and generated artifacts
-/data/raw/*.csv
+/data/bert/*.csv
+/data/distilbert/*.csv
 /artifacts/*
 submission.csv
 *.png
